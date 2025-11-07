@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stopwatch</title>
+</head>
+<body style="font-family: Arial, Helvetica, sans-serif; background-color: #f5f7fa; margin: 40px;">
+
+  <h1 style="color: #334;">Stopwatch</h1>
+
+  <h2 id="display" style="font-size: 36px; color: black;">00:00:00</h2>
+
+  <div>
+    <button id="startBtn" style="padding: 6px 12px;">Start</button>
+    <button id="stopBtn" style="padding: 6px 12px;">Stop</button>
+    <button id="resetBtn" style="padding: 6px 12px;">Reset</button>
+  </div>
+
+  <script>
+    let menit = 0;
+    let detik = 0;
+    let superdetik = 0;
+    let interval = null;
+
+    const display = document.getElementById("display");
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+   
+    function updateDisplay() {
+      const m = String(menit).padStart(2, "0");
+      const s = String(detik).padStart(2, "0");
+      const ss = String(superdetik).padStart(2, "0");
+      display.textContent = `${m}:${s}:${ss}`;
+    }
+
+
+    startBtn.addEventListener("click", function() {
+      if (interval) return;
+
+      interval = setInterval(function() {
+        superdetik++;
+
+        if (superdetik === 100) {
+          superdetik = 0;
+          detik++;
+        }
+
+        if (detik === 60) {
+          detik = 0;
+          menit++;
+        }
+
+        updateDisplay();
+      }, 10);
+    });
+
+    stopBtn.addEventListener("click", function() {
+      clearInterval(interval);
+      interval = null;
+    });
+
+    resetBtn.addEventListener("click", function() {
+      clearInterval(interval);
+      interval = null;
+      menit = 0;
+      detik = 0;
+      superdetik = 0;
+      updateDisplay();
+    });
+  </script>
+</body>
+</html>
